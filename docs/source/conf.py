@@ -10,7 +10,7 @@ import os, sys
 
 sys.path.insert( 0, os.path.abspath('../../') ) #this is important to point out that the codes are outisde of the docs folder.
 
-project = 'Pipeline for Fisher forecasting'
+project = 'Pipeline for Fisher forecasting and Corner plots'
 copyright = '2026, Srini Raghunathan'
 author = 'Srini Raghunathan'
 
