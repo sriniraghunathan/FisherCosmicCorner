@@ -1,4 +1,4 @@
-FisherCorner package
+FisherCosmicCorner package
 ====================
 
 fisher_tools module
