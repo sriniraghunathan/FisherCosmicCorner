@@ -558,7 +558,7 @@ def get_distance_modulus(
     param_dict,
     baselinecosmo='Flatw0waCDM',
     use_hsq_units=True,
-    camb_or_astropy='camb',
+    camb_or_astropy='astropy',
 ):
 
     """
@@ -592,11 +592,13 @@ def get_distance_modulus(
     set_cosmo: sets up the astropy cosmology used for camb_or_astropy = 'astropy'.
     get_distance_modulus_derivatives: derivatives of the distance modulus w.r.t. parameters.
     """
-
     assert camb_or_astropy in ['camb', 'astropy']
+    zarr = np.asarray(zarr)
 
     if camb_or_astropy == 'camb':
-        pars, results = set_camb(param_dict, lmax=10, WantTransfer=False)
+        import camb
+        pars = set_camb(param_dict, lmax=10, WantTransfer=False)
+        results = camb.get_results(pars)
         angular_diameter_distance = np.asarray(
             [results.angular_diameter_distance(z) for z in zarr]
         )
@@ -646,7 +648,7 @@ def get_distance_modulus_derivatives(
     Returns:
     distance_modulus_deriv_dict: distance_modulus derivative dictionary. Keys are the redshift values.
     """
-
+    import copy
     cosmo_params = ['omch2', 'ws', 'wa', 'omega_m']
     global_additive_bias_params = ['M', 'b']
     sne_additive_bias_params = ['alpha', 'beta']
@@ -658,7 +660,7 @@ def get_distance_modulus_derivatives(
 
     distance_modulus_deriv_dict = {}
     for zcntr, z in enumerate(zarr):
-        ###print(z, end = '  ')
+        ##print(z, end = '  ')
         # print('Redshift = %g' %(z))
         distance_modulus_deriv_dict[zcntr] = {}
         for ppp in params:
@@ -680,16 +682,7 @@ def get_distance_modulus_derivatives(
                     elif diter == 1:  # pval + step
                         param_dict_mod[ppp] = pval + pval_step
 
-                    # set cosmo
-                    cosmo = set_cosmo(
-                        param_dict_mod,
-                        baselinecosmo=baselinecosmo,
-                        use_hsq_units=use_hsq_units,
-                    )
-
-                    # get distance modules
-                    curr_dist_mod = cosmo.distmod(z).value
-                    ##print(ppp, param_dict_mod[ppp], curr_dist_mod)
+                    curr_dist_mod = get_distance_modulus([z], param_dict_mod)[0]
 
                     distance_modulus_arr.append(curr_dist_mod)
 
@@ -747,7 +740,7 @@ def set_camb(
 
     Returns:
     pars: camb.CAMBparams - the CAMB parameter object.
-    results: camb.CAMBdata - CAMB results (distances, power spectra, sigma8, etc.).
+    ####results: camb.CAMBdata - CAMB results (distances, power spectra, sigma8, etc.).
 
     See also:
     get_camb_cl: CMB power spectra (via cobaya, or CAMB directly).
