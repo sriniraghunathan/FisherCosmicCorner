@@ -5,6 +5,7 @@
 T_cmb = 2.7255 #2.73
 As = 2.196e-9 ###3.0892226166413299 ##2.196e-9 ###2.100549e-9 ## 2.195e-9
 uK = 1
+tcmb = 2.7255
 
 #change the below params based on Planck Planck 2018 cosmology: currently the values come from http://camb.readthedocs.io/en/latest/CAMBdemo.html
 #the cosmological paramters that are being constrained come from Joel Meyers' numbers from https://cmb-s4.org/wiki/index.php/N_eff_Forecasting_Comparison_with_DRAFT_ILC
